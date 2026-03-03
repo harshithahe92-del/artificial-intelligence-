@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>FAQ Chatbot</title>
+</head>
+<style>
+body{
+    font-family: Arial, sans-serif;
+    background: linear-gradient(120deg, #4facfe, #00f2fe);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+    margin:0;
+}
+
+.chat-container{
+    background:#fff;
+    width:350px;
+    height:500px;
+    border-radius:12px;
+    box-shadow:0 5px 15px rgba(0,0,0,0.2);
+    display:flex;
+    flex-direction:column;
+}
+
+.chat-header{
+    background:#0078ff;
+    color:white;
+    text-align:center;
+    padding:12px;
+    font-size:18px;
+    border-radius:12px 12px 0 0;
+}
+
+.chat-box{
+    flex:1;
+    padding:10px;
+    overflow-y:auto;
+    background:#f7f7f7;
+}
+
+.message{
+    margin:8px 0;
+    padding:10px 14px;
+    border-radius:16px;
+    max-width:75%;
+    font-size:14px;
+    line-height:1.4;
+}
+
+.user{
+    background:#0078ff;
+    color:white;
+    margin-left:auto;
+}
+
+.bot{
+    background:#e2e2e2;
+    color:#333;
+}
+
+.chat-input{
+    display:flex;
+    border-top:1px solid #ccc;
+}
+
+.chat-input input{
+    flex:1;
+    padding:10px;
+    border:none;
+    outline:none;
+    font-size:14px;
+}
+
+.chat-input button{
+    background:#0078ff;
+    color:white;
+    border:none;
+    padding:10px 15px;
+    cursor:pointer;
+}
+</style>
+</head>
+
+<body>
+
+<div class="chat-container">
+    <div class="chat-header">🤖 FAQ Chatbot</div>
+    
+    <div class="chat-box" id="chatBox">
+        <div class="message bot">Hello! Ask me your questions 😊</div>
+    </div>
+
+    <div class="chat-input">
+        <input type="text" id="userInput" placeholder="Type your question..." 
+               onkeydown="if(event.key==='Enter') sendMessage()">
+        <button onclick="sendMessage()">Send</button>
+    </div>
+</div>
+
+<script>
+function sendMessage(){
+    let input = document.getElementById("userInput");
+    let text = input.value.trim();
+    if(text === "") return;
+
+    addMessage(text, "user");
+    input.value = "";
+
+    setTimeout(() => {
+        addMessage("Processing your question...", "bot");
+    }, 400);
+}
+
+function addMessage(text, sender){
+    let chatBox = document.getElementById("chatBox");
+    let msg = document.createElement("div");
+    msg.className = "message " + sender;
+    msg.innerText = text;
+    chatBox.appendChild(msg);
+    chatBox.scrollTop = chatBox.scrollHeight;
+}
+</script>
+
+</body>
+</html>
